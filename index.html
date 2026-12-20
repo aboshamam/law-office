@@ -119,14 +119,9 @@ html[lang='en'] .sample-bar { letter-spacing: 0.16em; text-transform: uppercase;
 
 /* ---------- header ---------- */
 .top { border-bottom: 3px double var(--line); background: var(--paper); }
-.top-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-block: 15px; }
 .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
 .brand-name { font-family: var(--display); font-size: 27px; font-weight: 700; line-height: 1; }
 .brand-line { font-size: 11px; color: rgba(22, 19, 14, 0.52); }
-.nav { display: none; gap: 22px; font-size: 13px; }
-.nav a { text-decoration: none; color: rgba(22, 19, 14, 0.7); }
-.nav a:hover { color: var(--ink); }
-.top-end { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
 .lang button {
     min-width: 32px;
@@ -167,29 +162,6 @@ html[lang='en'] .sample-bar { letter-spacing: 0.16em; text-transform: uppercase;
 
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; background: var(--ink); color: var(--paper); }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
-.hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(12, 10, 7, 0.95) 0%, rgba(12, 10, 7, 0.74) 44%, rgba(12, 10, 7, 0.24) 100%);
-}
-.hero-in {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: clamp(540px, 86vh, 860px);
-    padding-block: 64px 46px;
-}
-.hero-label { margin-bottom: 16px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; color: var(--paper-3); }
-.hero h1 { font-size: clamp(46px, min(9.6vw, 13.5vh), 128px); line-height: 1.06; max-width: 22ch; }
-.hero h1 span { display: block; }
-.hero-lede { margin-top: 22px; max-width: 33em; font-size: 15.5px; line-height: 1.9; color: rgba(242, 235, 221, 0.78); }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.hero-cta .btn-solid { background: var(--paper); color: var(--ink); }
-.hero-cta .btn-solid:hover { background: #fff; }
 
 /* ---------- index strip ---------- */
 .index { background: var(--paper-2); border-bottom: 1px solid var(--line); }
@@ -210,26 +182,10 @@ html[lang='en'] .sample-bar { letter-spacing: 0.16em; text-transform: uppercase;
 
 /* ---------- proof ---------- */
 .proof { border-bottom: 1px solid var(--line); }
-.proof-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-block: 26px; }
-.proof-item { padding-inline-start: 14px; border-inline-start: 1px solid var(--line); }
-.proof-item:first-child { padding-inline-start: 0; border-inline-start: 0; }
-.proof-item b { display: block; font-family: var(--display); font-size: clamp(28px, 4.6vw, 54px); font-weight: 700; line-height: 1; }
-.proof-item span { display: block; margin-top: 8px; font-size: 11px; color: rgba(22, 19, 14, 0.55); }
 
 /* ---------- bands ---------- */
 .band { padding-block: clamp(58px, 9vw, 128px); }
 .band-paper2 { background: var(--paper-2); border-block: 1px solid var(--line); }
-.label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: var(--accent);
-}
-.label::before { content: ''; width: 26px; height: 1px; background: var(--accent); }
 h2 { font-size: clamp(30px, 4.6vw, 58px); }
 .sub { margin-top: 18px; max-width: 42em; font-size: 15px; line-height: 1.9; color: rgba(22, 19, 14, 0.62); }
 
@@ -357,10 +313,6 @@ html[lang='en'] .field input::placeholder { text-align: left; }
 
 /* ---------- closing ---------- */
 .closing { background: var(--accent); color: var(--paper); padding-block: clamp(50px, 7vw, 90px); }
-.closing-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-.closing h2 { font-size: clamp(28px, 4.4vw, 54px); color: var(--paper); }
-.closing .btn-solid { background: var(--paper); color: var(--accent); }
-.closing .btn-solid:hover { background: #fff; }
 
 /* ---------- footer ---------- */
 .foot { background: var(--ink); color: var(--paper); padding-block: 28px 36px; }
@@ -410,46 +362,56 @@ html[lang='en'] .field input::placeholder { text-align: left; }
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* --- new wrapper: letterhead, thin photo band, restrained headline, no bar --- */
+.hero { background: var(--paper); color: var(--ink); }
+.letterhead { display: flex; align-items: center; gap: 16px; padding-block: 16px; border-bottom: 3px double var(--line); }
+.letterhead .brand-name { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; }
+.letterhead .brand-line { display: block; margin-top: 4px; font-size: 10.5px; letter-spacing: .1em; color: rgba(22,19,14,.55); }
+.letterhead-end { display: flex; align-items: center; gap: 14px; margin-inline-start: auto; }
+.letterhead .tel { font-size: 13px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.letterhead .tel:hover { border-bottom-color: var(--ink); }
+.band-img { height: clamp(170px, 25vw, 290px); overflow: hidden; background: var(--ink); }
+.band-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.hero-in { padding-block: clamp(24px, 3.6vw, 44px) clamp(28px, 4vw, 50px); }
+.hero h1 { font-size: clamp(26px, 3.4vw, 44px); line-height: 1.32; max-width: 30ch; }
+.hero-lede { margin-top: 14px; max-width: 54em; font-size: 14.5px; line-height: 1.95; color: rgba(22,19,14,.74); }
+.hero-go { display: inline-block; margin-top: 16px; font-size: 13px; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(124,43,38,.45); padding-bottom: 2px; }
+.hero-go:hover { border-bottom-color: var(--accent); }
+.endnote { border-top: 1px solid var(--line); padding-block: clamp(32px, 5vw, 56px); }
+.endnote .shell { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
+.endnote p { font-size: clamp(15px, 1.7vw, 19px); line-height: 1.65; max-width: 52ch; color: var(--ink); }
+.endnote a { font-family: var(--display); font-weight: 700; font-size: clamp(19px, 2.1vw, 24px); color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(124,43,38,.45); padding-bottom: 2px; }
+@media (max-width: 619px) { .letterhead .btn-sm { display: none; } .hero h1 { max-width: none; } .letterhead { gap: 12px; } }
 </style>
 </head>
 <body>
 
 <p class="sample-bar" data-en="Design sample · fictional names, numbers and images">نموذج تصميم · أسماء وأرقام وعناوين وصور خيالية</p>
 
-<header class="top" id="top">
-  <div class="shell top-in">
-    <a class="brand" href="#top">
-      <span class="brand-name">الشريف</span>
-      <span class="brand-line" data-en="Law office · Downtown Cairo">مكتب محاماة · وسط البلد، القاهرة</span>
-    </a>
-    <nav class="nav" aria-label="أقسام الصفحة">
-      <a href="#practice" data-en="Practice">التخصصات</a>
-      <a href="#office" data-en="The office">المكتب</a>
-      <a href="#team" data-en="Lawyers">المحامون</a>
-      <a href="#questions" data-en="Questions">أسئلة</a>
-    </nav>
-    <div class="top-end">
-      <div class="lang" role="group" aria-label="اللغة">
-        <button type="button" data-lang="ar" aria-pressed="true">ع</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-      <a class="btn btn-sm btn-ink" href="#consult" data-en="Consultation">استشارة</a>
-    </div>
-  </div>
-</header>
 
 <main>
 
-  <section class="hero">
-    <img class="hero-img" src="assets/hero.jpg" width="2000" height="1333" alt="ممر بأعمدة حجرية" data-en-alt="A stone colonnade">
-    <div class="shell hero-in">
-      <p class="hero-label" data-en="Law office · Downtown Cairo">مكتب محاماة · وسط البلد، القاهرة</p>
-      <h1><span data-en="A case is not argued.">الحق مش بيتقال.</span><span data-en="A case is built.">الحق بيتبني.</span></h1>
-      <p class="hero-lede" data-en="We take the file from the first reading of the papers to the judgment: a 45-minute first consultation and a written opinion with the steps and the cost, before anything is filed.">بنمسك الملف من أول قراءة الورق لحد الحكم: استشارة أولى 45 دقيقة، ومذكرة مكتوبة بالرأي القانوني والخطوات والمصاريف قبل أي إجراء.</p>
-      <div class="hero-cta">
-        <a class="btn btn-solid" href="#consult" data-en="Book a consultation">احجز استشارة</a>
-        <a class="btn btn-line" href="#practice" data-en="Practice areas">التخصصات</a>
+    <section class="hero" id="top">
+    <div class="shell letterhead">
+      <a class="brand" href="#top">
+        <span class="brand-name">الشريف</span>
+        <span class="brand-line" data-en="Law office · Downtown Cairo">مكتب محاماة · وسط البلد، القاهرة</span>
+      </a>
+      <div class="letterhead-end">
+        <a class="tel" href="tel:01000000000"><span dir="ltr" style="unicode-bidi:isolate">0100 000 0000</span></a>
+        <div class="lang" role="group" aria-label="اللغة">
+          <button type="button" data-lang="ar" aria-pressed="true">ع</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-sm btn-ink" href="#consult" data-en="Consultation">استشارة</a>
       </div>
+    </div>
+    <div class="band-img"><img src="assets/hero.jpg" width="2000" height="1333" alt="ممر بأعمدة حجرية" data-en-alt="A stone colonnade"></div>
+    <div class="shell hero-in">
+      <h1><span data-en="A case is not argued.">الحق مش بيتقال.</span> <span data-en="A case is built.">الحق بيتبني.</span></h1>
+      <p class="hero-lede" data-en="We take the file from the first reading of the papers to the judgment: a 45-minute first consultation and a written opinion with the steps and the cost, before you pay anything.">بنمسك الملف من أول قراية في الورق لحد الحكم: استشارة أولى 45 دقيقة، ورأي مكتوب بالخطوات والتكلفة، قبل ما تدفع حاجة.</p>
+      <a class="hero-go" href="#consult" data-en="Book a consultation">احجز استشارة</a>
     </div>
   </section>
 
@@ -464,17 +426,9 @@ html[lang='en'] .field input::placeholder { text-align: left; }
     </div>
   </nav>
 
-  <section class="proof">
-    <div class="shell proof-in">
-      <div class="proof-item"><b>22</b><span data-en="years in practice">سنة في المحاكم</span></div>
-      <div class="proof-item"><b>+400</b><span data-en="files handled">ملف اتفتح</span></div>
-      <div class="proof-item"><b>6</b><span data-en="practice areas">تخصصات</span></div>
-    </div>
-  </section>
-
+  
   <section class="band" id="practice">
     <div class="shell">
-      <p class="label" data-en="Practice areas">التخصصات</p>
       <h2 data-en="Six areas, one office that keeps the whole file">ست تخصصات، ومكتب واحد بيمسك الملف كله</h2>
       <p class="sub" data-en="Every area has a named lawyer responsible for it, and every file has a number and dates written down. The first consultation is 45 minutes for 600 EGP, taken off the fee if we go on together.">كل تخصص له محامي مسؤول بالاسم، وكل ملف له رقم ومواعيد مكتوبة. الاستشارة الأولى 45 دقيقة بـ600 ج.م، وتتخصم من الأتعاب لو كملنا مع بعض.</p>
 
@@ -538,7 +492,6 @@ html[lang='en'] .field input::placeholder { text-align: left; }
         <figcaption data-en="The office library. Illustrative image.">مكتبة المكتب. صورة توضيحية.</figcaption>
       </figure>
       <div>
-        <p class="label" data-en="The office">المكتب</p>
         <h2 data-en="Every file is read twice">كل ملف بيتقرا مرتين</h2>
         <p class="sub" data-en="The office opened in 2004 in Downtown Cairo and stays small on purpose: a limited number of files a month, and one lawyer responsible who knows your file by name. We work in Cairo and before the economic courts, and we appear on appeals before the Court of Cassation.">المكتب اتأسس سنة 2004 في وسط البلد، وبيفضل صغير عن قصد: عدد ملفات محدود في الشهر، ومحامي مسؤول بيعرف ملفك بالاسم. بنشتغل في القاهرة وأمام المحاكم الاقتصادية، وبنمثل في الطعون أمام محكمة النقض.</p>
         <p class="sub" data-en="No file is handed to a lawyer who has not read it, and no session passes without a short message to the client afterwards.">مفيش ملف بيتسلم لمحامي مش قارئه، ومفيش جلسة بتعدي من غير رسالة قصيرة لصاحب الملف بعدها.</p>
@@ -558,7 +511,6 @@ html[lang='en'] .field input::placeholder { text-align: left; }
 
   <section class="band">
     <div class="shell">
-      <p class="label" data-en="How we work">طريقة الشغل</p>
       <h2 data-en="Four steps, and you know where the file stands at each one">أربع خطوات، وفي كل خطوة بتعرف الملف واقف فين</h2>
       <div class="steps">
         <article class="step">
@@ -591,7 +543,6 @@ html[lang='en'] .field input::placeholder { text-align: left; }
 
   <section class="band band-paper2" id="team">
     <div class="shell">
-      <p class="label" data-en="Lawyers">المحامون</p>
       <h2 data-en="Who is responsible for your file">مين المسؤول عن ملفك</h2>
       <div class="team">
         <article class="member">
@@ -619,7 +570,6 @@ html[lang='en'] .field input::placeholder { text-align: left; }
   <section class="consult" id="consult">
     <div class="shell consult-in">
       <div>
-        <p class="label" data-en="Consultation">استشارة</p>
         <h2 data-en="9 El-Adl Street, third floor, Downtown">9 شارع العدل، الدور التالت، وسط البلد</h2>
         <p class="sub" data-en="Above the bookshop, and there is a lift. Metro: Gamal Abdel Nasser station, four minutes on foot.">فوق المكتبة، وفيه أسانسير. المترو: محطة جمال عبد الناصر، 4 دقايق مشي.</p>
         <dl class="hours">
@@ -672,7 +622,6 @@ html[lang='en'] .field input::placeholder { text-align: left; }
 
   <section class="band" id="questions">
     <div class="shell narrow">
-      <p class="label" data-en="Questions">أسئلة</p>
       <h2 data-en="What people ask before the first meeting">اللي بيتسأل قبل أول اجتماع</h2>
       <div class="faq">
         <details class="q">
@@ -695,10 +644,10 @@ html[lang='en'] .field input::placeholder { text-align: left; }
     </div>
   </section>
 
-  <section class="closing">
-    <div class="shell closing-in">
-      <h2 data-en="If a paper needs a legal view, start with the consultation.">لو محتاج رأي في ورقة، ابدأ بالاستشارة.</h2>
-      <a class="btn btn-solid" href="tel:01000000000" data-en="Call 0100 0000 0000">اتصل <span dir="ltr" style="unicode-bidi:isolate">0100 0000 0000</span></a>
+  <section class="endnote">
+    <div class="shell">
+      <p data-en="If a paper needs a legal view, start with the consultation. The first 45 minutes are free and nothing is charged before a written opinion.">لو محتاج رأي في ورقة، ابدأ بالاستشارة. أول 45 دقيقة مجانًا، ومفيش أي مبلغ قبل رأي مكتوب.</p>
+      <a href="tel:01000000000"><span dir="ltr" style="unicode-bidi:isolate">0100 000 0000</span></a>
     </div>
   </section>
 
